@@ -1,5 +1,5 @@
 .SILENT:
-.PHONY: setup help
+.PHONY: setup help audit update-grype
 
 ## Colors
 COLOR_RESET   = \033[0m
@@ -49,3 +49,18 @@ clean-certs:
 
 rebuild: clean-certs
 	docker compose up --build
+
+############
+# Security #
+############
+
+# Traefik image read from docker-compose.yml so the audit follows version bumps
+TRAEFIK_IMAGE = $(shell awk '/image:/ { print $$2; exit }' docker-compose.yml)
+
+## Scan the Traefik image for vulnerabilities with grype
+audit:
+	grype $(TRAEFIK_IMAGE) --only-fixed --fail-on=medium
+
+## Install or update grype
+update-grype:
+	curl -sSfL https://get.anchore.io/grype | sudo sh -s -- -b /usr/local/bin
