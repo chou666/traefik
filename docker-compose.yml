@@ -15,6 +15,8 @@ services:
       # Entrypoint HTTPS
       - "--entrypoints.websecure.address=:443"
       - "--entrypoints.websecure.http.encodedCharacters.allowEncodedSlash=true"
+      # Entrypoint Nuxt DevTools (websocket RPC on its own port, TLS like websecure)
+      - "--entrypoints.devtools.address=:9777"
       # Configuration TLS par défaut avec vos certificats
       - "--providers.file.directory=/etc/traefik/nip/"
       - "--providers.file.watch=true"
@@ -22,6 +24,7 @@ services:
       - "80:80"
       - "8080:8080"
       - "443:443"
+      - "127.0.0.1:9777:9777"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ./config/:/etc/traefik/:rw
