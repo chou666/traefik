@@ -34,25 +34,25 @@ mkcert -install
 
 Generate a wildcard certificate for all *.127.0.0.1.nip.io subdomains
 ```bash
-make genereate-cert
+make generate-cert
 ```
-## 4. Project Structure
+## 3. Project Structure
 
 ```
 traefik-https/
 ├── config/
-│   ├── nip/
-│   │   ├── local.pem           # mkcert certificate
-│   │   ├── local-key.pem       # mkcert private key
-│   │   └── tls.toml            # Traefik dynamic TLS config
-│   └── traefik.toml            # Traefik static config (optional)
-├── docker-compose.yml
+│   └── nip/
+│       ├── local.pem           # mkcert certificate
+│       ├── local-key.pem       # mkcert private key
+│       └── tls.toml            # Traefik dynamic TLS config (file provider)
+├── docker-compose.yml          # Traefik static config (CLI flags in `command:`)
+├── Makefile
 └── README.md
 ```
 
 ---
 
-## Start Traefik
+## 4. Start Traefik
 
 ```bash
 # Create the external network if it doesn't exist yet
@@ -67,7 +67,7 @@ docker compose logs -f https
 
 ---
 
-## 6. Verify
+## 5. Verify
 
 Open Firefox and navigate to any `*.127.0.0.1.nip.io` subdomain over HTTPS.  
 The connection should be trusted with no security warning. 🎉

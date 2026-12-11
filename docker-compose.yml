@@ -1,6 +1,6 @@
 services:
   https:
-    image: traefik:v3.7.21
+    image: traefik:v3.8.2
     restart: always
     #build: . # Utilisez build pour activer votre Dockerfile + entrypoint.sh
     command:
